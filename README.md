@@ -1,142 +1,31 @@
-<div align="center">
-
 # Riyan Ahmad
 
-**Backend engineering · Video infrastructure · Python / Go / AWS**
+I build backend services and video infrastructure, from Python APIs on AWS to Go services for live TV playout. My recent projects cover scheduled live channels and on-demand video streaming.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://readme-typing-svg.demolab.com?font=Fira+Code&amp;weight=600&amp;size=22&amp;pause=1800&amp;color=94E2D5&amp;center=true&amp;vCenter=true&amp;width=600&amp;height=60&amp;lines=riyan%40backend%3A~%24+whoami;Building+APIs+and+video+pipelines;Python+%2F+Go+%2F+AWS" />
-  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&amp;weight=600&amp;size=22&amp;pause=1800&amp;color=179299&amp;center=true&amp;vCenter=true&amp;width=600&amp;height=60&amp;lines=riyan%40backend%3A~%24+whoami;Building+APIs+and+video+pipelines;Python+%2F+Go+%2F+AWS" width="600" alt="Animated terminal: Riyan builds APIs and video pipelines with Python, Go, and AWS" />
-</picture>
-
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-riyanahmad-0A66C2?style=flat-square)](https://www.linkedin.com/in/riyanahmad/)
-[![Email](https://img.shields.io/badge/Email-riyanahmad99-EA4335?style=flat-square&logo=gmail&logoColor=white)](mailto:riyanahmad99@gmail.com)
-[![X](https://img.shields.io/badge/X-dex__riyan-181717?style=flat-square&logo=x&logoColor=white)](https://twitter.com/dex_riyan)
-[![Discord](https://img.shields.io/badge/Discord-dexterrxx-5865F2?style=flat-square&logo=discord&logoColor=white)](https://discord.gg/qnqR2rphEH)
-
-</div>
-
-## `$ whoami`
-
-I build backend services with FastAPI and Django and deploy them on AWS using Lambda, S3, SNS, DynamoDB, and CloudWatch. My work includes API contracts with OpenAPI and AsyncAPI, performance testing, automated tests with pytest, and CI/CD pipelines.
-
-I'm also working on Go services and video streaming infrastructure, with deep learning experiments in PyTorch.
+[Portfolio](https://dexterrxx31.github.io/portfolio/) · [LinkedIn](https://www.linkedin.com/in/riyanahmad/) · [Email](mailto:riyanahmad99@gmail.com)
 
 ## `$ ls ~/featured`
 
-### [showrunner](https://github.com/dexterrxx31/showrunner)
+### [Showrunner](https://github.com/dexterrxx31/showrunner)
 
-**A media library, programmed as a live TV channel.**
+Showrunner turns a media library into a continuous live TV channel. FFmpeg cuts video into segments at ingest, Python exports the schedule as a channel snapshot, and a stateless Go origin uses that snapshot and the wall clock to generate live HLS playlists.
 
-[![Showrunner demo with synthetic test-pattern assets](https://raw.githubusercontent.com/dexterrxx31/showrunner/main/docs/demo.gif)](https://github.com/dexterrxx31/showrunner)
+A simulated 24-hour playout test checks sequence progression, timestamp continuity, and the live edge.
 
-![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
-![Go](https://img.shields.io/badge/Go-00ADD8?style=flat-square&logo=go&logoColor=white)
-![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white)
-![FFmpeg](https://img.shields.io/badge/FFmpeg-007808?style=flat-square&logo=ffmpeg&logoColor=white)
+[Case study](https://dexterrxx31.github.io/portfolio/showrunner/) · [Architecture](https://github.com/dexterrxx31/showrunner/blob/main/docs/architecture.md) · [Playout test](https://github.com/dexterrxx31/showrunner/blob/main/tests/test_soak.py)
 
-**[showrunner](https://github.com/dexterrxx31/showrunner)** turns a media library into a continuous HLS channel. FFmpeg normalizes and segments video at ingest. Python handles scheduling and exports channel snapshots; a Go origin uses those snapshots and the wall clock to generate live playlists. Claude can propose schedules, which pass server-side validation before they go on air.
+![Showrunner demo playing a live channel built from synthetic test patterns](https://raw.githubusercontent.com/dexterrxx31/showrunner/main/docs/demo.gif)
 
-[![Showrunner CI](https://github.com/dexterrxx31/showrunner/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/dexterrxx31/showrunner/actions/workflows/ci.yml)
+### [StreamVault](https://github.com/dexterrxx31/streamvault)
 
-<details>
-<summary>Architecture: from upload to playback</summary>
+StreamVault is an on-demand video library built with Spring Boot and Angular. FFmpeg extracts metadata and generates thumbnails after upload. Short-lived signed URLs authorize playback, and HTTP byte-range requests let viewers seek without downloading the whole file.
 
-```mermaid
-flowchart LR
-    Upload --> Ingest[FFmpeg ingest]
-    Ingest --> Catalog[(Asset catalog)]
-    Ingest --> Segments[(Segment store)]
-    Catalog --> Director[AI director]
-    Director --> Validation[Schedule validation]
-    Manual[Manual schedule] --> Validation
-    Validation --> Schedule[(Validated schedule)]
-    Catalog --> Export[Python snapshot export]
-    Schedule --> Export
-    Export --> Snapshot[Channel snapshot]
-    Snapshot --> Origin[Go manifest origin]
-    Clock[Wall clock] --> Origin
-    Origin -->|HLS playlist| Player
-    Segments -->|Media segments| Player
-```
+[Setup instructions](https://github.com/dexterrxx31/streamvault#-getting-started)
 
-</details>
-
-- **Manifest stitching:** playlists reference pre-cut segments, without encoding video at request time. See the [architecture](https://github.com/dexterrxx31/showrunner/blob/main/docs/architecture.md).
-- **Renderer checks:** Go tests compare output with fixtures generated by the Python renderer. The project documents its [benchmark setup and reported results](https://github.com/dexterrxx31/showrunner#performance-the-go-manifest-origin).
-- **Timeline checks:** [simulated 24-hour tests](https://github.com/dexterrxx31/showrunner/blob/main/tests/test_soak.py) check sequence progression, timestamp continuity, and the live edge.
-- **Channel features:** multiple channels, XMLTV programme guides, ad-break cue markers, and optional FFmpeg encoding with burned-in graphics.
-
-### [streamvault](https://github.com/dexterrxx31/streamvault)
-
-**Upload, manage, and stream video from one dashboard.**
-
-[![StreamVault video dashboard](https://raw.githubusercontent.com/dexterrxx31/streamvault/main/screenshots/dashboard.png)](https://github.com/dexterrxx31/streamvault)
-
-![Java](https://img.shields.io/badge/Java-ED8B00?style=flat-square&logo=openjdk&logoColor=white)
-![Spring Boot](https://img.shields.io/badge/Spring_Boot-6DB33F?style=flat-square&logo=springboot&logoColor=white)
-![Angular](https://img.shields.io/badge/Angular-DD0031?style=flat-square&logo=angular&logoColor=white)
-![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=flat-square&logo=postgresql&logoColor=white)
-
-A video streaming platform with JWT authentication, signed media URLs, and HTTP range streaming. FFmpeg processes uploads for metadata and thumbnails.
-
-[Source and setup](https://github.com/dexterrxx31/streamvault#readme) · [Player screenshot](https://raw.githubusercontent.com/dexterrxx31/streamvault/main/screenshots/player.png)
+![StreamVault video player with playback controls](https://raw.githubusercontent.com/dexterrxx31/streamvault/main/screenshots/player.png)
 
 ## `$ ls ~/stack`
 
-**Services and data**
+Python, Go, Java, FastAPI, Django, Spring Boot, AWS, PostgreSQL, Docker, FFmpeg, HLS.
 
-![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
-![Go](https://img.shields.io/badge/Go-00ADD8?style=for-the-badge&logo=go&logoColor=white)
-![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=for-the-badge&logo=fastapi&logoColor=white)
-![Django](https://img.shields.io/badge/Django-092E20?style=for-the-badge&logo=django&logoColor=white)
-![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=for-the-badge&logo=postgresql&logoColor=white)
-![Redis](https://img.shields.io/badge/Redis-DC382D?style=for-the-badge&logo=redis&logoColor=white)
-
-**Infrastructure and media**
-
-![AWS](https://img.shields.io/badge/AWS-232F3E?style=for-the-badge)
-![Docker](https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white)
-![GitHub Actions](https://img.shields.io/badge/GitHub_Actions-2088FF?style=for-the-badge&logo=githubactions&logoColor=white)
-![FFmpeg](https://img.shields.io/badge/FFmpeg-007808?style=for-the-badge&logo=ffmpeg&logoColor=white)
-![HLS](https://img.shields.io/badge/HLS-179299?style=for-the-badge)
-
-<details>
-<summary>More tools and experiments</summary>
-
-| Area | Technologies |
-|---|---|
-| Languages | Java, JavaScript, C++, SQL, Bash |
-| Backend | Spring Boot, Node.js, Express, Celery |
-| Data | DynamoDB, MongoDB, MySQL |
-| Infrastructure | Nginx, Linux |
-| Machine learning | PyTorch, scikit-learn, pandas, OpenCV |
-| Testing | pytest, Postman |
-
-</details>
-
-## `$ ls ~/projects`
-
-| Project | Description | Stack |
-|---|---|---|
-| [showrunner](https://github.com/dexterrxx31/showrunner) | HLS channel playout with validated AI-generated schedules | Python, Go, FastAPI, FFmpeg, Claude API |
-| [streamvault](https://github.com/dexterrxx31/streamvault) | Video streaming platform with JWT authentication and HTTP range streaming | Java, Spring Boot, Angular, TypeScript |
-| [DeepLearning_PyTorch](https://github.com/dexterrxx31/DeepLearning_PyTorch) | Deep learning notebooks and experiments | PyTorch, Jupyter |
-| [DataStructuresAlgorithms](https://github.com/dexterrxx31/DataStructuresAlgorithms) | Data structures, algorithms, and problem solutions | C++ |
-
-## `$ git shortlog -sn`
-
-<div align="center">
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://github-profile-summary-cards.vercel.app/api/cards/stats?username=dexterrxx31&amp;theme=github_dark" />
-  <img src="https://github-profile-summary-cards.vercel.app/api/cards/stats?username=dexterrxx31&amp;theme=default" width="340" alt="GitHub activity summary for dexterrxx31" />
-</picture>
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://github-profile-summary-cards.vercel.app/api/cards/repos-per-language?username=dexterrxx31&amp;theme=github_dark" />
-  <img src="https://github-profile-summary-cards.vercel.app/api/cards/repos-per-language?username=dexterrxx31&amp;theme=default" width="340" alt="Languages across public repositories for dexterrxx31" />
-</picture>
-
-</div>
-
-[Explore repositories and contributions](https://github.com/dexterrxx31?tab=repositories)
+More projects include [PyTorch experiments](https://github.com/dexterrxx31/DeepLearning_PyTorch) and [data structures and algorithms in C++](https://github.com/dexterrxx31/DataStructuresAlgorithms).
