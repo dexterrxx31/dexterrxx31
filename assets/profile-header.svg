@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="720" height="184" viewBox="0 0 720 184" role="img" aria-labelledby="name description">
   <title id="name">Riyan Ahmad</title>
-  <desc id="description">Backend Engineer in broadcast and video infrastructure.</desc>
+  <desc id="description">Software Development Engineer II focused on backend engineering, full-stack development, and agentic AI.</desc>
   <defs>
     <linearGradient id="panel" x2="1" y2="1" gradientUnits="objectBoundingBox">
       <stop stop-color="#132E35" />
@@ -29,8 +29,8 @@
   <g font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" text-anchor="middle">
     <text class="name" x="360" y="84" fill="#F4FDFC" font-size="54" font-weight="750">Riyan Ahmad</text>
     <g class="role">
-      <text x="360" y="124" fill="#9BE4D9" font-size="28" font-weight="650">Backend Engineer</text>
-      <text x="360" y="153" fill="#B9D6D7" font-size="23">Broadcast and video infrastructure</text>
+      <text x="360" y="124" fill="#9BE4D9" font-size="28" font-weight="650">Software Development Engineer II</text>
+      <text x="360" y="153" fill="#B9D6D7" font-size="23">Backend · Full-Stack · Agentic AI</text>
     </g>
   </g>
 </svg>
