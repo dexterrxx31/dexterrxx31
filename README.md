@@ -1,16 +1,13 @@
-<h1 align="center">Riyan Ahmad</h1>
+<h1 align="center">
+  <picture><img src="assets/profile-header.svg" width="720" alt="Riyan Ahmad, Backend Engineer in broadcast and video infrastructure"></picture>
+</h1>
 
 <p align="center">
-  <strong>Backend Engineer</strong><br>
-  Broadcast and video infrastructure
-</p>
-
-<p align="center">
-  <a href="https://dexterrxx31.github.io/portfolio/">Portfolio</a>
+  <a href="https://dexterrxx31.github.io/portfolio/"><img src="assets/icons/portfolio.svg" width="20" height="20" align="absmiddle" alt=""> Portfolio</a>
   &nbsp;·&nbsp;
-  <a href="https://www.linkedin.com/in/riyanahmad/">LinkedIn</a>
+  <a href="https://www.linkedin.com/in/riyanahmad/"><img src="assets/icons/linkedin.svg" width="20" height="20" align="absmiddle" alt=""> LinkedIn</a>
   &nbsp;·&nbsp;
-  <a href="mailto:riyanahmad99@gmail.com">Email</a>
+  <a href="mailto:riyanahmad99@gmail.com"><img src="assets/icons/email.svg" width="20" height="20" align="absmiddle" alt=""> Email</a>
 </p>
 
 ## About
@@ -21,12 +18,30 @@ I'm also working on Go services and video streaming infrastructure, with deep le
 
 ## Technical skills
 
-| Area | Technologies |
-| --- | --- |
-| Languages | Python, Go, Java, JavaScript, C++, SQL, Bash |
-| Backend | FastAPI, Django, Spring Boot, Node.js, Express, Celery |
-| Data | PostgreSQL, Redis, DynamoDB, MongoDB, MySQL |
-| Cloud and delivery | AWS (Lambda, S3, SNS, CloudWatch), Docker, GitHub Actions, Nginx, Linux |
-| Video | FFmpeg, HLS |
-| Machine learning | PyTorch, scikit-learn, pandas, OpenCV |
-| API design and testing | OpenAPI, AsyncAPI, pytest, Postman |
+### <picture><img src="assets/icons/languages.svg" width="22" height="22" align="absmiddle" alt=""></picture> Languages
+
+`Python` `Go` `Java` `JavaScript` `C++` `SQL` `Bash`
+
+### <picture><img src="assets/icons/backend.svg" width="22" height="22" align="absmiddle" alt=""></picture> Backend
+
+`FastAPI` `Django` `Spring Boot` `Node.js` `Express` `Celery`
+
+### <picture><img src="assets/icons/cloud.svg" width="22" height="22" align="absmiddle" alt=""></picture> Cloud and delivery
+
+`AWS` (Lambda, S3, SNS, CloudWatch) `Docker` `GitHub Actions` `Nginx` `Linux`
+
+### <picture><img src="assets/icons/data.svg" width="22" height="22" align="absmiddle" alt=""></picture> Databases and caching
+
+`PostgreSQL` `Redis` `DynamoDB` `MongoDB` `MySQL`
+
+### <picture><img src="assets/icons/video.svg" width="22" height="22" align="absmiddle" alt=""></picture> Video
+
+`FFmpeg` `HLS`
+
+### <picture><img src="assets/icons/machine-learning.svg" width="22" height="22" align="absmiddle" alt=""></picture> Machine learning
+
+`PyTorch` `scikit-learn` `pandas` `OpenCV`
+
+### <picture><img src="assets/icons/testing.svg" width="22" height="22" align="absmiddle" alt=""></picture> API design and testing
+
+`OpenAPI` `AsyncAPI` `pytest` `Postman`

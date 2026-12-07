@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="184" viewBox="0 0 720 184" role="img" aria-labelledby="name description">
+  <title id="name">Riyan Ahmad</title>
+  <desc id="description">Backend Engineer in broadcast and video infrastructure.</desc>
+  <defs>
+    <linearGradient id="panel" x2="1" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#132E35" />
+      <stop offset="1" stop-color="#111E2C" />
+    </linearGradient>
+    <linearGradient id="signal">
+      <stop stop-color="#91E5D2" stop-opacity="0" />
+      <stop offset="0.5" stop-color="#91E5D2" />
+      <stop offset="1" stop-color="#91E5D2" stop-opacity="0" />
+    </linearGradient>
+  </defs>
+  <style>
+    .name, .role { animation: reveal 650ms ease-out both; }
+    .role { animation-delay: 190ms; }
+    @keyframes reveal {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .name, .role { animation: none; }
+    }
+  </style>
+  <rect x="0.5" y="0.5" width="719" height="183" rx="22" fill="url(#panel)" stroke="#36706F" />
+  <path d="M24 145h45l9-14 11 27 13-37 14 24h40m408 0h40l14-24 13 37 11-27 9 14h45" fill="none" stroke="#6CC4B7" stroke-opacity="0.42" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" />
+  <path d="M285 24h150" stroke="url(#signal)" stroke-width="2" />
+  <g font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" text-anchor="middle">
+    <text class="name" x="360" y="84" fill="#F4FDFC" font-size="54" font-weight="750">Riyan Ahmad</text>
+    <g class="role">
+      <text x="360" y="124" fill="#9BE4D9" font-size="28" font-weight="650">Backend Engineer</text>
+      <text x="360" y="153" fill="#B9D6D7" font-size="23">Broadcast and video infrastructure</text>
+    </g>
+  </g>
+</svg>
